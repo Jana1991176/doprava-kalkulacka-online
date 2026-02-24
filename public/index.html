@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalkulačka dopravy</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container">
+        <h1>Kalkulačka ceny dopravy</h1>
+        <p>Porovnanie zdrojov: Austromar + Zberná preprava 2025</p>
+      </div>
+    </header>
+
+    <main class="container grid">
+      <section class="card">
+        <h2>Vstup zásielky</h2>
+        <form id="quoteForm">
+          <div class="field-grid">
+            <label>ZIP code
+              <input name="zip" type="text" inputmode="numeric" maxlength="10" placeholder="napr. 82101" required />
+            </label>
+            <label>Hmotnosť (kg)
+              <input name="weight" type="number" min="0.1" step="0.1" required />
+            </label>
+            <label>Dĺžka (mm)
+              <input name="length" type="number" min="1" step="1" required />
+            </label>
+            <label>Šírka (mm)
+              <input name="width" type="number" min="1" step="1" required />
+            </label>
+            <label>Výška (mm)
+              <input name="height" type="number" min="1" step="1" required />
+            </label>
+            <label>Objem (m³)
+              <input id="measureView" type="text" readonly />
+            </label>
+          </div>
+
+          <div class="field-grid compact">
+            <label>Krajina (Austromar)
+              <select name="country">
+                <option value="SK" selected>Slovakia</option>
+              </select>
+            </label>
+            <label>CFS (Austromar)
+              <select name="cfsId">
+                <option value="4" selected>BRATISLAVA</option>
+              </select>
+            </label>
+          </div>
+
+          <button type="submit">Vypočítať cenu</button>
+          <p id="status" class="status"></p>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Výsledok porovnania</h2>
+        <div class="result-list">
+          <article>
+            <h3>Austromar</h3>
+            <p class="price" id="austromarPrice">-</p>
+            <p id="austromarMeta" class="meta"></p>
+          </article>
+          <article>
+            <h3>Zberná preprava 2025 (PDF zdroj)</h3>
+            <p class="price" id="pdfPrice">-</p>
+            <p id="pdfMeta" class="meta"></p>
+          </article>
+        </div>
+        <div class="summary" id="summary">Po výpočte sa zobrazí rozdiel cien.</div>
+      </section>
+
+      <section class="card full-width">
+        <h2>Konfigurácia 2. zdroja (PDF)</h2>
+        <p class="meta">Do priečinka public pridaj súbor tariff-zberna-2025.json podľa vzoru tarifu. Ak neexistuje, použije sa demo vzorka.</p>
+        <pre class="hint">Formát: public/tariff-zberna-2025.example.json</pre>
+      </section>
+    </main>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
