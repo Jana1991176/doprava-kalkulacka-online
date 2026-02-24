@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: doprava-kalkulacka-online
+    env: node
+    plan: free
+    autoDeploy: true
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: AUSTROMAR_USER
+        sync: false
+      - key: AUSTROMAR_PASS
+        sync: false
