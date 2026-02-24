@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "name": "Zberná preprava 2025 (dočasná konfigurácia)",
+    "currency": "EUR",
+    "volumeDivisor": 333,
+    "notes": "Nahradiť hodnotami z PDF súboru."
+  },
+  "minimumEur": 28,
+  "fuelSurchargePercent": 12,
+  "zipZones": [
+    { "from": "80000", "to": "81999", "zone": "A" },
+    { "from": "82000", "to": "85999", "zone": "B" },
+    { "from": "90000", "to": "99999", "zone": "C" }
+  ],
+  "ratesByZone": [
+    {
+      "zone": "A",
+      "breaks": [
+        { "maxKg": 100, "eur": 35 },
+        { "maxKg": 300, "eur": 52 },
+        { "maxKg": 99999, "eurPerKg": 0.18, "baseEur": 62 }
+      ]
+    },
+    {
+      "zone": "B",
+      "breaks": [
+        { "maxKg": 100, "eur": 39 },
+        { "maxKg": 300, "eur": 58 },
+        { "maxKg": 99999, "eurPerKg": 0.21, "baseEur": 68 }
+      ]
+    },
+    {
+      "zone": "C",
+      "breaks": [
+        { "maxKg": 100, "eur": 44 },
+        { "maxKg": 300, "eur": 65 },
+        { "maxKg": 99999, "eurPerKg": 0.24, "baseEur": 74 }
+      ]
+    }
+  ]
+}
